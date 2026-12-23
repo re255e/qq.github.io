@@ -1,0 +1,444 @@
+<!--
+  个人主页 · 使用与修改说明
+  ------------------------------------------------------------------
+  1. 需要替换的占位信息（搜索即可定位）：
+     姓名：林知远 / LZY     邮箱：linzhiyuan@example.com
+     GitHub：github.com/linzhiyuan      微信：lzy_sec
+  2. 换主题色：打开 style.css 顶部 :root，改 --accent 与 --accent-2 即可
+  3. 雷达图数据：script.js 里的 radarData 数组（0-100 自评）
+  4. 时间轴、项目、技能清单：直接改本文件对应区块的文字
+  5. 图片都在 assets/ 里：avatar.jpg 是头像，proj-lab / proj-port / proj-crypto /
+     proj-writeup 是四张项目插画。想换成自己的照片，直接覆盖同名文件即可
+  6. 页面为纯静态，表单只做校验并生成邮件草稿，不依赖任何后端
+-->
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>林知远 · 信息安全技术应用</title>
+  <meta name="description" content="林知远的个人主页 —— 信息安全技术应用专业大二学生，记录 Web 安全、密码学基础与 CTF 练习。" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header class="site-header" id="siteHeader">
+    <div class="wrap nav-bar">
+      <a class="logo" href="#home">
+        <span class="logo-mark">LZY</span>
+        <span class="logo-name">林知远</span>
+      </a>
+
+      <nav class="nav" id="nav">
+        <ul class="nav-list" id="navList">
+          <li><a class="nav-link active" href="#home">首页</a></li>
+          <li><a class="nav-link" href="#about">关于</a></li>
+          <li><a class="nav-link" href="#skills">技能</a></li>
+          <li><a class="nav-link" href="#timeline">历程</a></li>
+          <li><a class="nav-link" href="#projects">作品</a></li>
+          <li><a class="nav-link" href="#contact">联系</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-tools">
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深浅色">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4.2" />
+            <path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6" />
+          </svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z" />
+          </svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="展开菜单" aria-expanded="false">
+          <svg class="icon icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg class="icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 首屏 -->
+    <section class="hero" id="home">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow reveal">
+            <span class="dot"></span>大二在读 · 正在找实习与比赛队友
+          </p>
+          <h1 class="reveal" style="--d: 80ms">
+            把每一处细节，<br />当成一次<span class="grad">漏洞排查</span>。
+          </h1>
+          <p class="lede reveal" style="--d: 160ms">
+            你好，我是林知远，信息安全技术应用专业的大二学生。
+            日常和 Linux、抓包、脚本以及一堆 CTF 题打交道，
+            喜欢把复杂的问题拆开看清楚，再写成别人也能读懂的笔记。
+          </p>
+          <div class="hero-actions reveal" style="--d: 240ms">
+            <a class="btn btn-primary" href="#projects">
+              看看我的作品
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+            <a class="btn btn-ghost" href="#contact">联系我</a>
+          </div>
+          <ul class="hero-meta reveal" style="--d: 320ms">
+            <li><span>主攻</span>Web 安全 · 密码学基础</li>
+            <li><span>常用</span>Wireshark · Burp Suite · Python</li>
+          </ul>
+        </div>
+
+        <div class="terminal reveal" style="--d: 200ms">
+          <div class="terminal-bar">
+            <i class="dot-red"></i><i class="dot-yellow"></i><i class="dot-green"></i>
+            <span class="terminal-title">zsh — guest@seclab</span>
+          </div>
+          <div class="terminal-body" id="termBody" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 关于 -->
+    <section class="section" id="about">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="sec-index">01 / ABOUT</span>
+          <h2>关于我</h2>
+          <p>一个还没什么战绩，但愿意把每一步走实的大二学生。</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <div class="profile-card">
+              <span class="tape" aria-hidden="true"></span>
+              <img
+                class="avatar"
+                src="assets/avatar.jpg"
+                alt="林知远的插画形象：圆框眼镜与棕色连帽衫"
+                width="112"
+                height="112"
+                loading="lazy"
+              />
+              <div class="profile-info">
+                <strong>林知远</strong>
+                <span class="profile-role">信息安全技术应用 · 2025 级</span>
+                <p>把每个异常都当成线索：先复现，再下结论。</p>
+              </div>
+            </div>
+
+            <p>
+              真正让我对安全感兴趣的，是大一那会儿帮室友排查一个诡异的 DNS 解析问题。
+              从那次开始我发现，<strong>「东西为什么不按预期运行」</strong>比「东西能跑起来」有意思得多。
+            </p>
+            <p>
+              现在的学习节奏大概是：一半时间在靶场和 CTF 题目里试错，一半时间整理笔记。
+              遇到没想明白的原理，我不太喜欢直接跳过，通常会把 RFC 文档或源码翻出来对照一遍再下结论。
+            </p>
+            <p>
+              短期目标是把 Web 安全这条线走扎实，同时补齐 Python 脚本能力和英文文档的阅读速度。
+              长期想做的事很朴素：做一个能把问题定位清楚、把方案说明白的安全工程师。
+            </p>
+            <ul class="about-tags">
+              <li>自学能力还行</li>
+              <li>爱写笔记</li>
+              <li>习惯先复现再下结论</li>
+            </ul>
+          </div>
+
+          <div class="stat-grid reveal" style="--d: 120ms">
+            <div class="stat">
+              <b><span data-count="12">0</span></b>
+              <span>场 CTF 练习赛（含校赛）</span>
+            </div>
+            <div class="stat">
+              <b><span data-count="68">0</span>+</b>
+              <span>篇整理过的学习笔记</span>
+            </div>
+            <div class="stat">
+              <b><span data-count="5">0</span></b>
+              <span>个自建练习项目</span>
+            </div>
+            <div class="stat">
+              <b><span data-count="420">0</span>+</b>
+              <span>小时靶场与实验时长</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 技能 -->
+    <section class="section" id="skills">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="sec-index">02 / SKILLS</span>
+          <h2>技能雷达</h2>
+          <p>下面是我给自己打的分，只代表现阶段水平，每学期重评一次。</p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="radar-card reveal">
+            <svg id="radar" viewBox="0 0 300 250" role="img" aria-label="技能雷达图"></svg>
+            <p class="radar-note">自评维度 · 满分 100</p>
+          </div>
+
+          <div class="skills-side">
+            <h3 class="side-title reveal">当前在学</h3>
+            <ul class="learn-list">
+              <li class="reveal" style="--d: 60ms">
+                <span class="learn-idx">01</span>
+                <div>
+                  <h4>OWASP Top 10 逐条复现</h4>
+                  <p>在本地靶场上跑一遍，再写清楚每一条的成因和修复写法。</p>
+                </div>
+              </li>
+              <li class="reveal" style="--d: 120ms">
+                <span class="learn-idx">02</span>
+                <div>
+                  <h4>用 Python 写检查脚本</h4>
+                  <p>批量请求、日志切分、结果导出 CSV，把重复的活儿交给代码。</p>
+                </div>
+              </li>
+              <li class="reveal" style="--d: 180ms">
+                <span class="learn-idx">03</span>
+                <div>
+                  <h4>密码学：从古典到 HMAC</h4>
+                  <p>凯撒、维吉尼亚先手算一遍，再理解哈希、签名和证书链。</p>
+                </div>
+              </li>
+              <li class="reveal" style="--d: 240ms">
+                <span class="learn-idx">04</span>
+                <div>
+                  <h4>抓包分析 HTTP / DNS / TLS</h4>
+                  <p>在 Wireshark 里把一次完整握手拆开看，对照协议文档确认。</p>
+                </div>
+              </li>
+            </ul>
+
+            <h3 class="side-title reveal">工具链</h3>
+            <ul class="chips reveal">
+              <li>Kali Linux</li>
+              <li>Wireshark</li>
+              <li>Burp Suite</li>
+              <li>Nmap</li>
+              <li>Python</li>
+              <li>Git</li>
+              <li>Docker</li>
+              <li>MySQL</li>
+              <li>VS Code</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 历程 -->
+    <section class="section" id="timeline">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="sec-index">03 / JOURNEY</span>
+          <h2>学习历程</h2>
+          <p>没有捷径，就是一年一年往前挪。</p>
+        </div>
+
+        <ol class="timeline">
+          <li class="tl-item reveal">
+            <span class="tl-time">2025.09</span>
+            <h3>入学 · 打好地基</h3>
+            <p>计算机基础、C 语言程序设计。第一次在命令行里敲出编译结果，觉得挺神奇，开始折腾虚拟机。</p>
+          </li>
+          <li class="tl-item reveal" style="--d: 80ms">
+            <span class="tl-time">2026.03</span>
+            <h3>大一下 · 走进 Linux 与网络</h3>
+            <p>装了自己的第一台 Kali 虚拟机，跟着教材学网络协议，学会用 Wireshark 看一次 HTTP 请求到底长什么样。</p>
+          </li>
+          <li class="tl-item reveal" style="--d: 160ms">
+            <span class="tl-time">2026.09</span>
+            <h3>大二上 · 确定方向</h3>
+            <p>系统学习 Web 安全与密码学基础，开始刷 CTF 平台上的入门题，并强制自己每道题都写一份 write-up。</p>
+          </li>
+          <li class="tl-item reveal" style="--d: 240ms">
+            <span class="tl-time">2026.12</span>
+            <h3>现在 · 把手上的事做完</h3>
+            <p>整理前面积累的笔记，把几个练习项目补上文档，准备参加校内的安全竞赛，也试着投第一份实习。</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 作品 -->
+    <section class="section" id="projects">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="sec-index">04 / PROJECTS</span>
+          <h2>练习项目</h2>
+          <p>都是在自己的靶场和虚拟机里做的练习，重在过程，不在结果。</p>
+        </div>
+
+        <div class="proj-grid">
+          <article class="proj reveal">
+            <div class="proj-thumb">
+              <img src="assets/proj-lab.jpg" alt="浏览器窗口前的一面盾牌与爬过的小虫，旁边挂着锁" width="880" height="587" loading="lazy" />
+              <span class="proj-num">01</span>
+            </div>
+            <div class="proj-body">
+              <h3>本地靶场 · OWASP Top 10 复现笔记</h3>
+              <p>在隔离环境里搭了一套练习站点，把注入、越权、失效的访问控制等条目逐条复现，并记录修复前后的对比。</p>
+              <ul class="proj-tags">
+                <li>Docker</li>
+                <li>Burp Suite</li>
+                <li>Markdown</li>
+              </ul>
+              <a class="proj-link" href="#contact">感兴趣？聊聊 →</a>
+            </div>
+          </article>
+
+          <article class="proj reveal" style="--d: 80ms">
+            <div class="proj-thumb">
+              <img src="assets/proj-port.jpg" alt="终端窗口里亮着的端口格子，放大镜正查看其中一个" width="880" height="587" loading="lazy" />
+              <span class="proj-num">02</span>
+            </div>
+            <div class="proj-body">
+              <h3>PortPeek · Python 端口清单小工具</h3>
+              <p>用 socket 和并发线程写的小脚本，只针对自己搭建的实验主机，用于理解握手过程与端口状态判断的逻辑。</p>
+              <ul class="proj-tags">
+                <li>Python</li>
+                <li>socket</li>
+                <li>并发</li>
+              </ul>
+              <a class="proj-link" href="#contact">感兴趣？聊聊 →</a>
+            </div>
+          </article>
+
+          <article class="proj reveal" style="--d: 160ms">
+            <div class="proj-thumb">
+              <img src="assets/proj-crypto.jpg" alt="画着密码盘的旧纸卷，经由虚线箭头变成一把现代挂锁和钥匙" width="880" height="587" loading="lazy" />
+              <span class="proj-num">03</span>
+            </div>
+            <div class="proj-body">
+              <h3>密码学演示页 · 从凯撒到 AES</h3>
+              <p>纯前端写的小页面，把古典密码的加密过程做成动画，配合文字说明为什么它们今天不再安全。</p>
+              <ul class="proj-tags">
+                <li>JavaScript</li>
+                <li>Canvas</li>
+                <li>教学向</li>
+              </ul>
+              <a class="proj-link" href="#contact">感兴趣？聊聊 →</a>
+            </div>
+          </article>
+
+          <article class="proj reveal" style="--d: 240ms">
+            <div class="proj-thumb">
+              <img src="assets/proj-writeup.jpg" alt="一叠手写笔记，其中一行被黄色荧光笔划过，旁边放着铅笔和小旗" width="880" height="587" loading="lazy" />
+              <span class="proj-num">04</span>
+            </div>
+            <div class="proj-body">
+              <h3>Write-up 归档 · CTF 题目记录</h3>
+              <p>把做过的题目按考点分类，写下卡住的地方和最后的思路。写不出来的时候，通常说明还没真懂。</p>
+              <ul class="proj-tags">
+                <li>CTF</li>
+                <li>笔记</li>
+                <li>Git</li>
+              </ul>
+              <a class="proj-link" href="#contact">感兴趣？聊聊 →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 联系 -->
+    <section class="section" id="contact">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="sec-index">05 / CONTACT</span>
+          <h2>联系我</h2>
+          <p>想交流题目、组队打比赛，或者只是想聊聊专业，都欢迎。</p>
+        </div>
+
+        <div class="contact-grid">
+          <ul class="contact-list reveal">
+            <li>
+              <span class="c-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2.5" y="4.5" width="19" height="15" rx="2.5" />
+                  <path d="m3 7 9 6 9-6" />
+                </svg>
+              </span>
+              <div>
+                <span class="c-label">邮箱</span>
+                <a class="c-value" href="mailto:linzhiyuan@example.com">linzhiyuan@example.com</a>
+              </div>
+            </li>
+            <li>
+              <span class="c-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z" />
+                </svg>
+              </span>
+              <div>
+                <span class="c-label">GitHub</span>
+                <a class="c-value" href="#" rel="noopener">github.com/linzhiyuan</a>
+              </div>
+            </li>
+            <li>
+              <span class="c-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                </svg>
+              </span>
+              <div>
+                <span class="c-label">微信</span>
+                <span class="c-value">lzy_sec（备注来意）</span>
+              </div>
+            </li>
+          </ul>
+
+          <form class="contact-form reveal" id="contactForm" novalidate style="--d: 120ms">
+            <div class="field">
+              <label for="name">怎么称呼你</label>
+              <input id="name" name="name" type="text" placeholder="张同学" autocomplete="name" />
+            </div>
+            <div class="field">
+              <label for="email">你的邮箱</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" />
+            </div>
+            <div class="field">
+              <label for="message">想聊点什么</label>
+              <textarea id="message" name="message" rows="4" placeholder="例如：想一起打 CTF / 请教一个题目的思路……"></textarea>
+            </div>
+            <button class="btn btn-primary btn-block" type="submit">
+              发送消息
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z" />
+              </svg>
+            </button>
+            <p class="form-note" id="formNote" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© <span id="year">2026</span> 林知远 · 用 HTML / CSS / JavaScript 手写</p>
+      <p class="footer-sub">页面内容仅用于个人展示，所有练习均在合法授权的实验环境中进行。</p>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" type="button" aria-label="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 19V5M6 11l6-6 6 6" />
+    </svg>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
